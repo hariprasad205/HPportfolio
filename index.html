@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Haivi" />
+    <meta name="description" content="Hari Prasad — Creator, Storyteller, Visionary" />
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+
+    <title>Haivi — Hari Prasad</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-card: #1a1a1a;
+            --bg-card-hover: #242424;
+            --bg-elevated: #1e1e1e;
+            --text-primary: #f5f5f5;
+            --text-secondary: #a0a0a0;
+            --text-muted: #6b6b6b;
+            --accent: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.25);
+            --accent-light: #a78bfa;
+            --border-color: #2a2a2a;
+            --shadow-color: rgba(0, 0, 0, 0.6);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 3px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* ===== APP SHELL ===== */
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            max-width: 430px;
+            margin: 0 auto;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .app-header {
+            padding: 16px 20px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            background: var(--bg-primary);
+            z-index: 10;
+            border-bottom: 1px solid transparent;
+        }
+
+        .app-header .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .app-header .logo span {
+            font-weight: 300;
+            -webkit-text-fill-color: var(--text-secondary);
+            background: none;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-actions button {
+            background: var(--bg-card);
+            border: none;
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .header-actions button:active {
+            transform: scale(0.92);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            display: inline-block;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.85);
+            }
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 0 20px 20px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            padding-bottom: calc(80px + var(--safe-bottom));
+        }
+
+        .main-content::-webkit-scrollbar {
+            width: 2px;
+        }
+        .main-content::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* ===== PAGE CONTAINERS ===== */
+        .page {
+            display: none;
+            animation: fadeUp 0.35s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== HOME PAGE ===== */
+        /* Profile Hero */
+        .profile-hero {
+            padding: 24px 0 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-elevated));
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--accent-light);
+            margin-bottom: 16px;
+            position: relative;
+            box-shadow: 0 0 40px var(--accent-glow);
+            user-select: none;
+        }
+
+        .avatar-ring {
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--accent), transparent 60%) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .profile-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+
+        .profile-name .highlight {
+            color: var(--accent-light);
+        }
+
+        .profile-tagline {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-top: 6px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .profile-bio {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 300px;
+            margin: 10px auto 0;
+            line-height: 1.6;
+        }
+
+        /* Stats */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 20px;
+            padding: 16px 24px;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-item .label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 340px;
+        }
+
+        .quick-link-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 12px 10px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .quick-link-btn:active {
+            transform: scale(0.96);
+            background: var(--bg-card-hover);
+        }
+
+        .quick-link-btn .icon {
+            font-size: 16px;
+        }
+
+        .quick-link-btn.youtube {
+            color: #ff0033;
+            border-color: rgba(255, 0, 51, 0.2);
+        }
+        .quick-link-btn.youtube:hover {
+            background: rgba(255, 0, 51, 0.08);
+        }
+
+        .quick-link-btn.instagram {
+            color: #e4405f;
+            border-color: rgba(228, 64, 95, 0.2);
+        }
+        .quick-link-btn.instagram:hover {
+            background: rgba(228, 64, 95, 0.08);
+        }
+
+        .quick-link-btn.x {
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .quick-link-btn.x:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .quick-link-btn.pinterest {
+            color: #e60023;
+            border-color: rgba(230, 0, 35, 0.2);
+        }
+        .quick-link-btn.pinterest:hover {
+            background: rgba(230, 0, 35, 0.08);
+        }
+
+        /* Featured Section */
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 28px 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .section-title .badge {
+            font-size: 10px;
+            background: var(--accent);
+            color: #fff;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .featured-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .featured-item:active {
+            transform: scale(0.97);
+        }
+
+        .featured-item .placeholder {
+            font-size: 32px;
+            opacity: 0.3;
+            transition: var(--transition);
+        }
+
+        .featured-item:hover .placeholder {
+            opacity: 0.6;
+        }
+
+        .featured-item .label-overlay {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            right: 8px;
+            font-size: 10px;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.6);
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-align: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .featured-item .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ===== VIDEOS PAGE ===== */
+        .video-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-top: 8px;
+        }
+
+        .video-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .video-card:active {
+            transform: scale(0.98);
+        }
+
+        .video-thumb {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-thumb .thumb-placeholder {
+            font-size: 48px;
+            opacity: 0.2;
+        }
+
+        .video-thumb .play-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            background: rgba(0, 0, 0, 0.75);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+        }
+
+        .video-card:hover .play-overlay {
+            background: var(--accent);
+            transform: translate(-50%, -50%) scale(1.05);
+        }
+
+        .video-info {
+            padding: 12px 14px;
+        }
+
+        .video-info .title {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .video-info .meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .video-info .meta .dot {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+
+        .channel-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 10px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: var(--transition);
+            width: 100%;
+            justify-content: center;
+        }
+
+        .channel-link:active {
+            transform: scale(0.97);
+            background: var(--bg-card-hover);
+        }
+
+        .channel-link .arrow {
+            transition: var(--transition);
+        }
+
+        .channel-link:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ===== PHOTOS PAGE ===== */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            padding-top: 8px;
+        }
+
+        .photo-item {
+            aspect-ratio: 1/1;
+            background: var(--bg-card);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            opacity: 0.6;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-item:active {
+            transform: scale(0.96);
+            opacity: 1;
+        }
+
+        .photo-item .emoji {
+            font-size: 32px;
+            opacity: 0.5;
+        }
+
+        .photo-item .photo-label {
+            position: absolute;
+            bottom: 6px;
+            left: 6px;
+            right: 6px;
+            font-size: 8px;
+            color: var(--text-muted);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 6px;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        /* ===== STORIES PAGE ===== */
+        .stories-row {
+            display: flex;
+            gap: 12px;
+            padding: 8px 0 16px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+
+        .stories-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story-ring {
+            flex-shrink: 0;
+            width: 72px;
+            text-align: center;
+            scroll-snap-align: start;
+        }
+
+        .story-ring .ring {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .story-ring .ring:active {
+            transform: scale(0.92);
+        }
+
+        .story-ring .ring .inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .story-ring .label {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Highlights */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .highlight-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            aspect-ratio: 1/1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 12px;
+        }
+
+        .highlight-item:active {
+            transform: scale(0.95);
+        }
+
+        .highlight-item .icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .highlight-item .name {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* ===== CONNECT PAGE ===== */
+        .connect-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-top: 8px;
+        }
+
+        .connect-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .connect-item:active {
+            transform: scale(0.97);
+            background: var(--bg-card-hover);
+        }
+
+        .connect-item .icon-wrap {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .connect-item .icon-wrap.youtube {
+            background: rgba(255, 0, 51, 0.15);
+            color: #ff0033;
+        }
+        .connect-item .icon-wrap.instagram {
+            background: rgba(228, 64, 95, 0.15);
+            color: #e4405f;
+        }
+        .connect-item .icon-wrap.x {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+        .connect-item .icon-wrap.pinterest {
+            background: rgba(230, 0, 35, 0.15);
+            color: #e60023;
+        }
+        .connect-item .icon-wrap.email {
+            background: rgba(139, 92, 246, 0.15);
+            color: var(--accent-light);
+        }
+        .connect-item .icon-wrap.website {
+            background: rgba(34, 197, 94, 0.15);
+            color: #22c55e;
+        }
+
+        .connect-item .info {
+            flex: 1;
+        }
+
+        .connect-item .info .platform {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .connect-item .info .handle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .connect-item .chevron {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* ===== BOTTOM TAB BAR ===== */
+        .tab-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 0 calc(6px + var(--safe-bottom));
+            z-index: 100;
+            flex-shrink: 0;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 10px;
+            cursor: pointer;
+            padding: 4px 12px;
+            transition: var(--transition);
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .tab-item .tab-icon {
+            font-size: 22px;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .tab-item .tab-label {
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            font-size: 9px;
+        }
+
+        .tab-item.active {
+            color: var(--accent-light);
+        }
+
+        .tab-item.active .tab-icon {
+            transform: translateY(-2px);
+        }
+
+        .tab-item.active::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .tab-item:active {
+            transform: scale(0.92);
+        }
+
+        /* ===== RESPONSIVE TWEAKS ===== */
+        @media (max-width: 430px) {
+            .main-content {
+                padding: 0 16px 20px;
+            }
+            .profile-hero {
+                padding: 16px 0;
+            }
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 38px;
+            }
+            .profile-name {
+                font-size: 24px;
+            }
+            .stats-row {
+                gap: 20px;
+                padding: 12px 16px;
+            }
+            .stat-item .number {
+                font-size: 16px;
+            }
+            .featured-grid {
+                gap: 8px;
+            }
+            .video-info .title {
+                font-size: 13px;
+            }
+            .connect-item {
+                padding: 12px 14px;
+            }
+            .story-ring {
+                width: 64px;
+            }
+            .story-ring .ring {
+                width: 60px;
+                height: 60px;
+            }
+            .story-ring .ring .inner {
+                font-size: 20px;
+            }
+        }
+
+        @media (min-width: 431px) {
+            #app {
+                border-left: 1px solid var(--border-color);
+                border-right: 1px solid var(--border-color);
+                box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+            }
+            .tab-bar {
+                border-left: 1px solid var(--border-color);
+                border-right: 1px solid var(--border-color);
+            }
+        }
+
+        /* ===== UTILITY ===== */
+        .text-accent {
+            color: var(--accent-light);
+        }
+        .mt-8 {
+            margin-top: 8px;
+        }
+        .mt-16 {
+            margin-top: 16px;
+        }
+        .w-full {
+            width: 100%;
+        }
+
+        /* ===== PWA INSTALL BANNER ===== */
+        .install-banner {
+            position: fixed;
+            bottom: calc(70px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 398px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            display: none;
+            align-items: center;
+            gap: 14px;
+            z-index: 200;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .install-banner.show {
+            display: flex;
+        }
+
+        .install-banner .icon {
+            font-size: 28px;
+            flex-shrink: 0;
+        }
+
+        .install-banner .text {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .install-banner .text strong {
+            color: var(--text-primary);
+        }
+
+        .install-banner .text small {
+            color: var(--text-muted);
+            font-size: 11px;
+            display: block;
+        }
+
+        .install-banner .btn-install {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 8px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .install-banner .btn-install:active {
+            transform: scale(0.94);
+        }
+
+        .install-banner .btn-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 18px;
+            cursor: pointer;
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        /* ===== LOADING SHIMMER ===== */
+        .shimmer {
+            background: linear-gradient(90deg, var(--bg-card) 25%, var(--bg-elevated) 50%, var(--bg-card) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -200% 0;
+            }
+            100% {
+                background-position: 200% 0;
+            }
+        }
+
+        /* ===== SAFE AREA ===== */
+        @supports (padding: max(0px)) {
+            .tab-bar {
+                padding-bottom: max(6px, env(safe-area-inset-bottom));
+            }
+            .main-content {
+                padding-bottom: max(20px, calc(80px + env(safe-area-inset-bottom)));
+            }
+            .install-banner {
+                bottom: max(70px, calc(70px + env(safe-area-inset-bottom)));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="logo">Haivi<span>.</span></div>
+            <div class="header-actions">
+                <span class="status-dot" title="Online"></span>
+                <button id="refreshBtn" aria-label="Refresh" title="Refresh">
+                    ⟳
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- ====== HOME PAGE ====== -->
+            <section class="page active" id="page-home">
+                <div class="profile-hero">
+                    <div class="avatar">
+                        <span>HP</span>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <h1 class="profile-name">Hari <span class="highlight">Prasad</span></h1>
+                    <p class="profile-tagline">Creator · Storyteller · Visionary</p>
+                    <p class="profile-bio">Sharing stories through videos, photos, and words. Capturing moments that matter.</p>
+
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <div class="number">500+</div>
+                            <div class="label">Videos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">1.2K</div>
+                            <div class="label">Photos</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">10K</div>
+                            <div class="label">Followers</div>
+                        </div>
+                    </div>
+
+                    <div class="quick-links">
+                        <a href="https://www.youtube.com/@heyHariPrasad" target="_blank" rel="noopener" class="quick-link-btn youtube">
+                            <span class="icon">▶</span> YouTube
+                        </a>
+                        <a href="https://instagram.com/heyhariprasad" target="_blank" rel="noopener" class="quick-link-btn instagram">
+                            <span class="icon">📸</span> Instagram
+                        </a>
+                        <a href="https://x.com/heyhariprasad" target="_blank" rel="noopener" class="quick-link-btn x">
+                            <span class="icon">🐦</span> X
+                        </a>
+                        <a href="https://www.pinterest.com/heyhariprasad/" target="_blank" rel="noopener" class="quick-link-btn pinterest">
+                            <span class="icon">📌</span> Pinterest
+                        </a>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    Featured ✦
+                    <span class="badge">Latest</span>
+                </div>
+                <div class="featured-grid">
+                    <div class="featured-item" onclick="window.open('https://www.youtube.com/@heyHariPrasad','_blank')">
+                        <span class="placeholder">🎬</span>
+                        <div class="play-icon">▶</div>
+                        <span class="label-overlay">Latest Video</span>
+                    </div>
+                    <div class="featured-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="placeholder">📷</span>
+                        <span class="label-overlay">Recent Photo</span>
+                    </div>
+                    <div class="featured-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="placeholder">🎭</span>
+                        <span class="label-overlay">Story Highlight</span>
+                    </div>
+                    <div class="featured-item" onclick="window.open('https://x.com/heyhariprasad','_blank')">
+                        <span class="placeholder">💬</span>
+                        <span class="label-overlay">Latest Post</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== VIDEOS PAGE ====== -->
+            <section class="page" id="page-videos">
+                <div class="section-title" style="margin-top:12px;">
+                    📹 Videos
+                    <span class="badge">YouTube</span>
+                </div>
+
+                <div class="video-grid">
+                    <div class="video-card" onclick="window.open('https://www.youtube.com/@heyHariPrasad','_blank')">
+                        <div class="video-thumb">
+                            <span class="thumb-placeholder">🎬</span>
+                            <div class="play-overlay">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="title">Watch my latest content on YouTube</div>
+                            <div class="meta">
+                                <span>@heyHariPrasad</span>
+                                <span class="dot"></span>
+                                <span>Subscribe</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="window.open('https://www.youtube.com/@heyHariPrasad','_blank')">
+                        <div class="video-thumb">
+                            <span class="thumb-placeholder">🎥</span>
+                            <div class="play-overlay">▶</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="title">New video every week — don't miss out</div>
+                            <div class="meta">
+                                <span>@heyHariPrasad</span>
+                                <span class="dot"></span>
+                                <span>Latest</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://www.youtube.com/@heyHariPrasad" target="_blank" rel="noopener" class="channel-link">
+                    Visit YouTube Channel
+                    <span class="arrow">→</span>
+                </a>
+            </section>
+
+            <!-- ====== PHOTOS PAGE ====== -->
+            <section class="page" id="page-photos">
+                <div class="section-title" style="margin-top:12px;">
+                    📸 Photos
+                    <span class="badge">Instagram</span>
+                </div>
+
+                <div class="photo-grid">
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🌅</span>
+                        <span class="photo-label">Sunset</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🏔️</span>
+                        <span class="photo-label">Mountains</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🌊</span>
+                        <span class="photo-label">Ocean</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🌆</span>
+                        <span class="photo-label">City</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🌸</span>
+                        <span class="photo-label">Nature</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🍜</span>
+                        <span class="photo-label">Food</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">🎨</span>
+                        <span class="photo-label">Art</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">✨</span>
+                        <span class="photo-label">Moments</span>
+                    </div>
+                    <div class="photo-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="emoji">📷</span>
+                        <span class="photo-label">More</span>
+                    </div>
+                </div>
+
+                <a href="https://instagram.com/heyhariprasad" target="_blank" rel="noopener" class="channel-link" style="margin-top:16px;">
+                    View on Instagram
+                    <span class="arrow">→</span>
+                </a>
+            </section>
+
+            <!-- ====== STORIES PAGE ====== -->
+            <section class="page" id="page-stories">
+                <div class="section-title" style="margin-top:12px;">
+                    ✦ Stories
+                    <span class="badge">Highlights</span>
+                </div>
+
+                <div class="stories-row">
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">🌄</div></div>
+                        <span class="label">Adventure</span>
+                    </div>
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">🎬</div></div>
+                        <span class="label">BTS</span>
+                    </div>
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">✈️</div></div>
+                        <span class="label">Travel</span>
+                    </div>
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">💡</div></div>
+                        <span class="label">Ideas</span>
+                    </div>
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">🎵</div></div>
+                        <span class="label">Music</span>
+                    </div>
+                    <div class="story-ring" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <div class="ring"><div class="inner">📖</div></div>
+                        <span class="label">Stories</span>
+                    </div>
+                </div>
+
+                <div class="section-title" style="margin-top:8px;">
+                    ✦ Highlights
+                </div>
+
+                <div class="highlights-grid">
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">🏆</span>
+                        <span class="name">Best of 2025</span>
+                    </div>
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">🎥</span>
+                        <span class="name">Vlogs</span>
+                    </div>
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">📸</span>
+                        <span class="name">Photography</span>
+                    </div>
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">🌍</span>
+                        <span class="name">World Tour</span>
+                    </div>
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">💬</span>
+                        <span class="name">Q&A</span>
+                    </div>
+                    <div class="highlight-item" onclick="window.open('https://instagram.com/heyhariprasad','_blank')">
+                        <span class="icon">🎭</span>
+                        <span class="name">Behind Scenes</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== CONNECT PAGE ====== -->
+            <section class="page" id="page-connect">
+                <div class="section-title" style="margin-top:12px;">
+                    ✦ Connect
+                    <span class="badge">All Links</span>
+                </div>
+
+                <div class="connect-grid">
+                    <a href="https://www.youtube.com/@heyHariPrasad" target="_blank" rel="noopener" class="connect-item">
+                        <div class="icon-wrap youtube">▶</div>
+                        <div class="info">
+                            <div class="platform">YouTube</div>
+                            <div class="handle">@heyHariPrasad</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+
+                    <a href="https://instagram.com/heyhariprasad" target="_blank" rel="noopener" class="connect-item">
+                        <div class="icon-wrap instagram">📸</div>
+                        <div class="info">
+                            <div class="platform">Instagram</div>
+                            <div class="handle">@heyhariprasad</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+
+                    <a href="https://x.com/heyhariprasad" target="_blank" rel="noopener" class="connect-item">
+                        <div class="icon-wrap x">🐦</div>
+                        <div class="info">
+                            <div class="platform">X (Twitter)</div>
+                            <div class="handle">@heyhariprasad</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+
+                    <a href="https://www.pinterest.com/heyhariprasad/" target="_blank" rel="noopener" class="connect-item">
+                        <div class="icon-wrap pinterest">📌</div>
+                        <div class="info">
+                            <div class="platform">Pinterest</div>
+                            <div class="handle">@heyhariprasad</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+
+                    <a href="mailto:hey@hariprasad.com" class="connect-item">
+                        <div class="icon-wrap email">✉</div>
+                        <div class="info">
+                            <div class="platform">Email</div>
+                            <div class="handle">hey@hariprasad.com</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+
+                    <a href="#" class="connect-item" onclick="event.preventDefault();">
+                        <div class="icon-wrap website">🌐</div>
+                        <div class="info">
+                            <div class="platform">Website</div>
+                            <div class="handle">haivi.in</div>
+                        </div>
+                        <span class="chevron">›</span>
+                    </a>
+                </div>
+
+                <div style="margin-top:20px; padding:16px; background:var(--bg-card); border-radius:var(--radius-sm); border:1px solid var(--border-color); text-align:center;">
+                    <p style="font-size:12px; color:var(--text-muted); line-height:1.6;">
+                        ✦ All content © Hari Prasad<br>
+                        Built with <span style="color:var(--accent-light);">♥</span> for Haivi
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ===== BOTTOM TAB BAR ===== -->
+        <nav class="tab-bar" id="tabBar">
+            <button class="tab-item active" data-page="home" aria-label="Home">
+                <span class="tab-icon">🏠</span>
+                <span class="tab-label">Home</span>
+            </button>
+            <button class="tab-item" data-page="videos" aria-label="Videos">
+                <span class="tab-icon">▶</span>
+                <span class="tab-label">Videos</span>
+            </button>
+            <button class="tab-item" data-page="photos" aria-label="Photos">
+                <span class="tab-icon">📸</span>
+                <span class="tab-label">Photos</span>
+            </button>
+            <button class="tab-item" data-page="stories" aria-label="Stories">
+                <span class="tab-icon">✦</span>
+                <span class="tab-label">Stories</span>
+            </button>
+            <button class="tab-item" data-page="connect" aria-label="Connect">
+                <span class="tab-icon">🔗</span>
+                <span class="tab-label">Connect</span>
+            </button>
+        </nav>
+
+        <!-- ===== INSTALL BANNER ===== -->
+        <div class="install-banner" id="installBanner">
+            <span class="icon">📲</span>
+            <div class="text">
+                <strong>Add Haivi to Home Screen</strong>
+                <small>Install for the best experience on iPhone</small>
+            </div>
+            <button class="btn-install" id="installBtn">Install</button>
+            <button class="btn-close" id="closeBannerBtn">✕</button>
+        </div>
+
+    </div>
+
+    <script>
+        // ============================================================
+        //  PWA — HAIVI
+        //  Complete Client-Side App
+        // ============================================================
+
+        (() => {
+            'use strict';
+
+            // ---- DOM refs ----
+            const tabs = document.querySelectorAll('.tab-item');
+            const pages = {
+                home: document.getElementById('page-home'),
+                videos: document.getElementById('page-videos'),
+                photos: document.getElementById('page-photos'),
+                stories: document.getElementById('page-stories'),
+                connect: document.getElementById('page-connect'),
+            };
+            const mainContent = document.getElementById('mainContent');
+            const installBanner = document.getElementById('installBanner');
+            const installBtn = document.getElementById('installBtn');
+            const closeBannerBtn = document.getElementById('closeBannerBtn');
+            const refreshBtn = document.getElementById('refreshBtn');
+
+            let currentPage = 'home';
+            let deferredPrompt = null;
+
+            // ---- Tab Navigation ----
+            function switchPage(pageId) {
+                // Update tabs
+                tabs.forEach(tab => {
+                    const isActive = tab.dataset.page === pageId;
+                    tab.classList.toggle('active', isActive);
+                });
+
+                // Update pages
+                Object.keys(pages).forEach(key => {
+                    pages[key].classList.toggle('active', key === pageId);
+                });
+
+                currentPage = pageId;
+
+                // Scroll to top
+                mainContent.scrollTop = 0;
+
+                // Update URL hash
+                if (history.pushState) {
+                    history.pushState(null, '', '#' + pageId);
+                }
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const page = tab.dataset.page;
+                    if (page && page !== currentPage) {
+                        switchPage(page);
+                    }
+                });
+            });
+
+            // ---- Handle hash on load ----
+            function handleHash() {
+                const hash = window.location.hash.replace('#', '');
+                if (hash && pages[hash]) {
+                    switchPage(hash);
+                } else {
+                    switchPage('home');
+                }
+            }
+
+            window.addEventListener('hashchange', handleHash);
+
+            // ---- Refresh ----
+            refreshBtn.addEventListener('click', () => {
+                // Simple reload animation
+                refreshBtn.style.transform = 'rotate(360deg)';
+                refreshBtn.style.transition = 'transform 0.6s ease';
+                setTimeout(() => {
+                    refreshBtn.style.transform = 'rotate(0deg)';
+                }, 600);
+
+                // Reload active page content (just re-trigger animation)
+                const activePage = document.querySelector('.page.active');
+                if (activePage) {
+                    activePage.style.animation = 'none';
+                    requestAnimationFrame(() => {
+                        activePage.style.animation = 'fadeUp 0.35s ease forwards';
+                    });
+                }
+            });
+
+            // ---- PWA Install Banner ----
+            // Check if already installed or dismissed
+            const bannerDismissed = localStorage.getItem('haivi_banner_dismissed');
+
+            if (!bannerDismissed && !window.matchMedia('(display-mode: standalone)').matches) {
+                // Show banner after a short delay
+                setTimeout(() => {
+                    installBanner.classList.add('show');
+                }, 1500);
+            }
+
+            // Close banner
+            closeBannerBtn.addEventListener('click', () => {
+                installBanner.classList.remove('show');
+                localStorage.setItem('haivi_banner_dismissed', 'true');
+            });
+
+            // Install button
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const result = await deferredPrompt.userChoice;
+                    if (result.outcome === 'accepted') {
+                        installBanner.classList.remove('show');
+                        localStorage.setItem('haivi_banner_dismissed', 'true');
+                    }
+                    deferredPrompt = null;
+                } else {
+                    // Fallback: show instructions
+                    alert('To install Haivi on your iPhone:\n\n1. Tap the Share button (📤)\n2. Scroll down and tap "Add to Home Screen"\n3. Tap "Add"');
+                    installBanner.classList.remove('show');
+                    localStorage.setItem('haivi_banner_dismissed', 'true');
+                }
+            });
+
+            // ---- PWA: beforeinstallprompt ----
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+
+                // Show banner if not dismissed
+                if (!localStorage.getItem('haivi_banner_dismissed') &&
+                    !window.matchMedia('(display-mode: standalone)').matches) {
+                    installBanner.classList.add('show');
+                }
+            });
+
+            // ---- PWA: app installed ----
+            window.addEventListener('appinstalled', () => {
+                installBanner.classList.remove('show');
+                localStorage.setItem('haivi_banner_dismissed', 'true');
+                deferredPrompt = null;
+            });
+
+            // ---- Service Worker Registration ----
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(() => console.log('✅ Haivi SW registered'))
+                    .catch(() => console.log('⚠️ SW registration skipped (offline fallback)'));
+            }
+
+            // ---- iOS Safari detection for PWA hints ----
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+
+            if (isIOS && !isStandalone && !localStorage.getItem('haivi_banner_dismissed')) {
+                // For iOS, show a subtle hint after a moment
+                setTimeout(() => {
+                    // Only show if banner isn't already showing
+                    if (!installBanner.classList.contains('show')) {
+                        // We'll rely on the banner already shown above
+                    }
+                }, 3000);
+            }
+
+            // ---- Keyboard shortcuts (desktop) ----
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey || e.metaKey) {
+                    const map = {
+                        '1': 'home',
+                        '2': 'videos',
+                        '3': 'photos',
+                        '4': 'stories',
+                        '5': 'connect',
+                    };
+                    const page = map[e.key];
+                    if (page && pages[page]) {
+                        e.preventDefault();
+                        switchPage(page);
+                    }
+                }
+            });
+
+            // ---- Init ----
+            handleHash();
+
+            console.log('✦ Haivi v1.0 — Hari Prasad');
+            console.log('📱 Installable PWA | Dark Minimal');
+
+            // ---- Expose for debugging (optional) ----
+            window.__haivi = { switchPage, currentPage: () => currentPage };
+
+        })();
+    </script>
+
+</body>
+</html>
